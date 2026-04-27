@@ -2,176 +2,201 @@
 <html lang="zh-Hant">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>泡泡長除法：直觀分組版</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>泡泡長除法</title>
+    <script>
+        // iPad 觸控支援腳本
+        !function(t){function e(n){if(o[n])return o[n].exports;var r=o[n]={i:n,l:!1,exports:{}};return t[n].call(r.exports,r,r.exports,e),r.l=!0,r.exports}var o={};e.m=t,e.c=o,e.d=function(t,o,n){e.o(t,o)||Object.defineProperty(t,o,{configurable:!1,enumerable:!0,get:n})},e.n=function(t){var o=t&&t.__esModule?function(){return t.default}:function(){return t};return e.d(o,"a",o),o},e.o=function(t,e){return Object.prototype.hasOwnProperty.call(t,e)},e.p="",e(e.s=0)}([function(t,e,o){"use strict";Object.defineProperty(e,"__esModule",{value:!0});var n=function(){function t(t,e){for(var o=0;o<e.length;o++){var n=e[o];n.enumerable=n.enumerable||!1,n.configurable=!0,"value"in n&&(n.writable=!0),Object.defineProperty(t,n.key,n)}}return function(e,o,n){return o&&t(e.prototype,o),n&&t(e,n),e}}();var r=function(){function t(){!function(t,e){if(!(t instanceof e))throw new TypeError("Cannot call a class as a function")}(this,t),this.dragImage=null,this.dragImageOffset={x:0,y:0},this.dragData={},this.dragSource=null,document.addEventListener("touchstart",this.onTouchStart.bind(this),{passive:!1}),document.addEventListener("touchmove",this.onTouchMove.bind(this),{passive:!1}),document.addEventListener("touchend",this.onTouchEnd.bind(this),{passive:!1})}return n(t,[{key:"onTouchStart",value:function(t){var e=t.target.closest("[draggable='true']");if(e){this.dragSource=e;var o=e.getBoundingClientRect();this.dragImage=e.cloneNode(!0),this.dragImage.style.position="fixed",this.dragImage.style.pointerEvents="none",this.dragImage.style.zIndex="999",this.dragImage.style.opacity="0.7",this.dragImage.style.left=o.left+"px",this.dragImage.style.top=o.top+"px",document.body.appendChild(this.dragImage);var n=t.touches[0];this.dragImageOffset={x:n.clientX-o.left,y:n.clientY-o.top};var r=new CustomEvent("dragstart",{bubbles:!0,cancelable:!0});e.dispatchEvent(r)}}},{key:"onTouchMove",value:function(t){if(this.dragSource){t.preventDefault();var e=t.touches[0];this.dragImage.style.left=e.clientX-this.dragImageOffset.x+"px",this.dragImage.style.top=e.clientY-this.dragImageOffset.y+"px"}}},{key:"onTouchEnd",value:function(t){if(this.dragSource){var e=t.changedTouches[0],o=document.elementFromPoint(e.clientX,e.clientY);if(this.dragImage.remove(),o){var n=o.closest("[ondrop]");if(n){var r=new CustomEvent("drop",{bubbles:!0,cancelable:!0});n.dispatchEvent(r)}}this.dragSource=null}}}])}();new r}]);
+    </script>
     <style>
         :root {
             --pool-bg: #e0f7fa;
             --group-bg: #f1f8e9;
             --bubble-yellow: #fff176;
             --bubble-green: #81c784;
-            --tens-color: #d32f2f;
-            --ones-color: #1976d2;
-            --reset-btn: #ff7043; /* 橙色按鈕 */
+            --accent-color: #d32f2f;
         }
 
-        body { font-family: 'Segoe UI', 'Microsoft JhengHei', sans-serif; text-align: center; background-color: #f0f2f5; user-select: none; margin: 0; padding: 20px; }
+        body { font-family: 'Segoe UI', 'Microsoft JhengHei', sans-serif; text-align: center; background-color: #f0f2f5; margin: 0; padding: 20px; touch-action: manipulation; }
         .section { border-radius: 15px; padding: 20px; margin-bottom: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); background: white; }
         
         .main-container { display: flex; flex-wrap: wrap; gap: 20px; max-width: 1200px; margin: auto; justify-content: center; }
         .left-panel { flex: 1.5; min-width: 450px; }
         .right-panel { flex: 0.8; min-width: 350px; }
 
-        /* 連減式區域 */
-        .subtraction-formula { 
-            background: #fff9c4; padding: 10px; border-radius: 10px; 
-            margin-bottom: 15px; font-size: 1.2rem; font-weight: bold; min-height: 1.5em;
-            border-left: 5px solid #fbc02d; text-align: left;
-        }
-        .minus-part { color: #d32f2f; }
+        /* 連減算式樣式 */
+        .formula-box { background: #fffde7; border-left: 5px solid #fbc02d; padding: 15px; margin-bottom: 15px; text-align: left; font-size: 1.2rem; font-weight: bold; overflow-x: auto; white-space: nowrap; }
+        .minus-val { color: #d32f2f; }
 
-        /* 泡泡池 */
         #pool-section { background-color: var(--pool-bg); border: 3px solid #00bcd4; min-height: 180px; cursor: grab; }
-        .bubble-area { display: flex; flex-wrap: wrap; gap: 5px; justify-content: center; max-height: 200px; overflow-y: auto; padding: 10px; }
-        .bubble { width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 0.7rem; background: var(--bubble-yellow); border: 2px solid #fbc02d; }
+        .bubble-area { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; max-height: 200px; overflow-y: auto; padding: 15px; }
+        .bubble { width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 0.9rem; background: var(--bubble-yellow); border: 2px solid #fbc02d; }
         
-        /* 拖放分組區 */
-        #groups-section { background-color: var(--group-bg); border: 3px dashed #4caf50; min-height: 250px; }
-        #groups-container { display: flex; flex-wrap: wrap; gap: 20px; justify-content: center; padding: 25px 10px 10px 10px; }
+        #groups-container { display: flex; flex-wrap: wrap; gap: 15px; justify-content: center; padding: 25px 10px; }
+        .visual-pack { background: white; border: 2px solid #ccc; border-radius: 10px; padding: 15px 10px 10px 10px; display: flex; flex-direction: column; align-items: center; position: relative; box-shadow: 3px 3px 6px rgba(0,0,0,0.1); }
         
-        /* 視覺化包裝箱 */
-        .visual-pack { 
-            background: white; border: 2px solid #ccc; border-radius: 10px; padding: 15px 10px 10px 10px; 
-            display: flex; flex-direction: column; align-items: center; position: relative;
-            box-shadow: 3px 3px 6px rgba(0,0,0,0.1); margin-top: 10px;
-        }
-        .pack-tens { border: 3px solid var(--tens-color); background: #fff5f5; }
-        .pack-ones { border: 3px solid var(--ones-color); background: #f0f7ff; }
+        .mini-bubble-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 3px; margin-top: 5px; }
+        .mini-bubble { width: 12px; height: 12px; border-radius: 50%; background: var(--bubble-green); border: 1px solid #4caf50; }
 
-        .mini-bubble-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; margin-top: 5px; }
-        .mini-bubble { width: 14px; height: 14px; border-radius: 50%; background: var(--bubble-green); border: 1px solid #4caf50; }
+        .multiplier-badge { position: absolute; top: -15px; left: 50%; transform: translateX(-50%); background: var(--accent-color); color: white; padding: 2px 10px; border-radius: 10px; font-size: 0.8rem; font-weight: bold; white-space: nowrap; }
 
-        /* 調整紅色標籤位置：提高一點 (top: -22px) 以免遮住泡泡 */
-        .multiplier-badge {
-            position: absolute; 
-            top: -22px; 
-            left: 50%;
-            transform: translateX(-50%);
-            background: var(--tens-color); 
-            color: white;
-            padding: 3px 12px; 
-            border-radius: 12px; 
-            font-size: 0.9rem; 
-            font-weight: bold;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.2);
-            white-space: nowrap;
-            z-index: 10;
-        }
-
-        /* 長除法樣式 */
-        .long-div-container { font-family: 'Consolas', monospace; font-size: 2rem; display: inline-block; padding: 10px 20px; }
+        .long-div-container { font-family: 'Consolas', monospace; font-size: 2.2rem; display: inline-block; padding: 20px; }
         .ld-table { border-collapse: collapse; margin: auto; }
-        .ld-table td { width: 35px; text-align: center; padding: 0; }
-        .q-tens { color: var(--tens-color); font-weight: bold; }
-        .q-ones { color: var(--ones-color); font-weight: bold; }
-        .ld-divisor { text-align: right !important; padding-right: 12px !important; border-right: 3px solid #333; }
-        .ld-dividend-line { border-top: 3px solid #333; }
-        .sub-val { color: #888; }
-        .res-line { border-top: 2px solid #333; }
-        .remainder { color: #4caf50; font-weight: bold; }
-
+        .ld-table td { width: 45px; height: 50px; text-align: center; position: relative; }
+        .ld-divisor { text-align: right !important; padding-right: 12px !important; }
+        .ld-divisor::after { content: ""; position: absolute; top: 0; right: 0; width: 4px; height: 100%; background: #333; }
+        .ld-dividend-line { border-top: 4px solid #333; }
+        .res-line { border-top: 3px solid #333; }
+        .q-highlight { color: var(--accent-color); font-weight: bold; }
+        
         .step-hint { background: #ff9800; color: white; padding: 8px 20px; border-radius: 20px; font-weight: bold; margin-bottom: 10px; display: inline-block; }
         .hidden { display: none; }
-        .btn-reset { background: var(--reset-btn); color: white; border: none; padding: 8px 20px; border-radius: 10px; cursor: pointer; font-weight: bold; transition: 0.2s; }
-        .btn-reset:hover { background: #e64a19; }
+        .btn-reset { background: #ff7043; color: white; border: none; padding: 10px 20px; border-radius: 10px; cursor: pointer; font-weight: bold; }
     </style>
 </head>
 <body>
 
-<div id="setup" class="section" style="max-width:400px; margin: 20px auto;">
-    <h2>長除法分組挑戰</h2>
-    被除數：<input type="number" id="input-dividend" value="73" style="width:60px; font-size:1.2rem;"> 
-    除數：<input type="number" id="input-divisor" value="6" style="width:50px; font-size:1.2rem;">
+<div id="setup" class="section" style="max-width:450px; margin: 20px auto;">
+    <h2>萬用數位長除法 (千/百/十)</h2>
+    被除數：<input type="number" id="input-dividend" value="125" style="width:80px; font-size:1.2rem;"> 
+    除數：<input type="number" id="input-divisor" value="4" style="width:50px; font-size:1.2rem;">
     <br><br>
-    <button onclick="startGame()" style="background:#4caf50; color:white; padding:10px 25px; border-radius:20px; border:none; cursor:pointer; font-size:1.1rem;">開始學習</button>
+    <button onclick="startGame()" style="background:#4caf50; color:white; padding:10px 25px; border-radius:20px; border:none; cursor:pointer; font-size:1.1rem;">開始挑戰</button>
 </div>
 
 <div id="game-container" class="hidden">
+    <div class="section formula-box">
+        連減過程：<span id="formula-display"></span>
+    </div>
+
     <div class="main-container">
-        
         <div class="left-panel">
             <div id="pool-section" class="section" draggable="true" ondragstart="handleDragStart(event)">
-                <div id="step-msg" class="step-hint">第一步：分出「十位組」</div>
+                <div id="step-msg" class="step-hint">準備中...</div>
                 <div style="font-weight:bold; margin-bottom:10px;">剩餘泡泡：<span id="current-total" style="font-size:1.8rem; color:#00bcd4;"></span></div>
                 <div id="bubble-pool" class="bubble-area"></div>
-                <p style="font-size:0.9rem; color:#666;">（按住此區，拖到下方進行分組）</p>
+                <p style="font-size:0.9rem; color:#666;">（按住此區，向下拖動來分組）</p>
             </div>
 
-            <div id="groups-section" class="section" ondragover="allowDrop(event)" ondrop="handleDrop(event)">
-                <div style="color:#2e7d32; font-weight:bold; margin-bottom:5px;">已分好的組別：</div>
+            <div id="groups-section" class="section" ondragover="event.preventDefault()" ondrop="handleDrop(event)">
+                <div style="color:#2e7d32; font-weight:bold;">已分好的組別（左大右細）：</div>
                 <div id="groups-container"></div>
             </div>
         </div>
 
         <div class="right-panel">
             <div class="section">
-                <div class="subtraction-formula" id="formula-display">
-                    連減算式：<span id="formula-text"></span>
-                </div>
-
                 <div class="long-div-container">
                     <table class="ld-table" id="ld-table"></table>
                 </div>
-                
-                <div id="finish-msg" class="hidden" style="color: #4caf50; font-weight: bold; font-size: 1.5rem; margin-top:20px;">
-                    🎉 分完了！做得好！
-                </div>
+                <div id="finish-msg" class="hidden" style="color: #4caf50; font-weight: bold; font-size: 1.5rem; margin-top:20px;">🎉 分完了！</div>
                 <br>
                 <button onclick="location.reload()" class="btn-reset">重設題目</button>
             </div>
         </div>
-
     </div>
 </div>
 
 <script>
     let dividend, divisor, currentRem;
-    let tensCount = 0, onesCount = 0;
-    let currentStep = "tens";
-    let subHistory = [];
+    let currentScale = 1;
+    let counts = {};
+    let subHistory = []; // 紀錄連減數值
 
     function startGame() {
         dividend = parseInt(document.getElementById('input-dividend').value);
         divisor = parseInt(document.getElementById('input-divisor').value);
         currentRem = dividend;
+        counts = {};
         subHistory = [];
         
-        if (dividend < divisor * 10) switchToOnes();
+        let maxPower = Math.floor(Math.log10(dividend));
+        currentScale = Math.pow(10, maxPower);
         
+        while (currentScale > 1 && currentRem < divisor * currentScale) {
+            currentScale /= 10;
+        }
+
         document.getElementById('setup').classList.add('hidden');
         document.getElementById('game-container').classList.remove('hidden');
         
         updateFormula();
+        checkStep();
         renderPool();
-        renderLongDiv();
+        initLongDiv();
     }
 
     function updateFormula() {
-        let text = `${dividend}`;
+        let str = `${dividend}`;
         subHistory.forEach(val => {
-            text += ` <span class="minus-part">- ${val}</span>`;
+            str += ` <span class="minus-val">- ${val}</span>`;
         });
         if (currentRem < divisor) {
-            text += ` = <span style="color:#4caf50">${currentRem}</span>`;
+            str += ` = <span style="color:#4caf50">${currentRem}</span>`;
         }
-        document.getElementById('formula-text').innerHTML = text;
+        document.getElementById('formula-display').innerHTML = str;
+    }
+
+    function checkStep() {
+        while (currentScale > 1 && currentRem < divisor * currentScale) {
+            currentScale /= 10;
+        }
+        
+        let msg = document.getElementById('step-msg');
+        if (currentRem < divisor) {
+            msg.innerText = "分組完成！";
+            msg.style.background = "#4caf50";
+            document.getElementById('finish-msg').classList.remove('hidden');
+        } else {
+            let unitName = currentScale === 1000 ? "千" : (currentScale === 100 ? "百" : (currentScale === 10 ? "十" : "個"));
+            msg.innerText = `現在分：${unitName}位組 (扣 ${divisor * currentScale})`;
+            msg.style.background = currentScale >= 100 ? "#9c27b0" : (currentScale >= 10 ? "#ff9800" : "#2196f3");
+        }
+    }
+
+    function handleDragStart(e) {
+        if (currentRem < divisor) {
+            e.preventDefault();
+            return false;
+        }
+    }
+
+    function handleDrop(e) {
+        e.preventDefault();
+        let cost = divisor * currentScale;
+        if (currentRem >= cost) {
+            currentRem -= cost;
+            subHistory.push(cost);
+            counts[currentScale] = (counts[currentScale] || 0) + 1;
+            
+            const container = document.getElementById('groups-container');
+            const pack = document.createElement('div');
+            pack.className = "visual-pack";
+            
+            let dots = '<div class="mini-bubble-grid">';
+            for(let i=0; i<divisor; i++) dots += '<div class="mini-bubble"></div>';
+            dots += '</div>';
+
+            pack.innerHTML = `
+                <div class="multiplier-badge">${currentScale === 1 ? "1" : currentScale}位組</div>
+                ${dots}
+                <div style="margin-top:5px; font-size:0.8rem; color:#666;">一份 ${divisor} 粒</div>
+            `;
+            // 使用 appendChild，確保先拉出的（大位數）在左邊，後拉出的在右邊
+            container.appendChild(pack); 
+
+            updateFormula();
+            checkStep();
+            renderPool();
+            updateLongDiv();
+        }
     }
 
     function renderPool() {
         document.getElementById('current-total').innerText = currentRem;
         const pool = document.getElementById('bubble-pool');
         pool.innerHTML = '';
-        let showCount = Math.min(currentRem, 80); 
+        let showCount = Math.min(currentRem, 50); 
         for (let i = 0; i < showCount; i++) {
             let b = document.createElement('div');
             b.className = 'bubble';
@@ -180,16 +205,16 @@
         }
     }
 
-    function renderLongDiv() {
+    function initLongDiv() {
         const table = document.getElementById('ld-table');
         const divStr = dividend.toString();
         const len = divStr.length;
         table.innerHTML = "";
-
+        
         let r1 = table.insertRow();
-        r1.insertCell();
+        r1.insertCell(); 
         for(let i=0; i<len; i++) r1.insertCell().id = `q-${i}`;
-
+        
         let r2 = table.insertRow();
         let dCell = r2.insertCell();
         dCell.innerText = divisor; dCell.className = "ld-divisor";
@@ -198,89 +223,45 @@
             c.innerText = divStr[i]; c.className = "ld-dividend-line";
         }
 
-        createProcessRow(table, "tens-sub", len);
-        createProcessRow(table, "tens-rem", len, "res-line");
-        createProcessRow(table, "ones-sub", len);
-        createProcessRow(table, "final-rem", len, "res-line remainder");
+        let tempScale = Math.pow(10, len-1);
+        while(tempScale >= 1) {
+            createProcessRow(table, `sub-${tempScale}`, len);
+            createProcessRow(table, `rem-${tempScale}`, len, "res-line");
+            tempScale /= 10;
+        }
     }
 
-    function createProcessRow(table, id, len, className = "sub-val") {
+    function createProcessRow(table, id, len, className = "") {
         let r = table.insertRow();
         r.id = `row-${id}`; r.className = "hidden";
-        r.insertCell();
+        r.insertCell(); 
         for(let i=0; i<len; i++) {
             let c = r.insertCell();
             c.id = `${id}-${i}`; c.className = className;
         }
     }
 
-    function allowDrop(e) { e.preventDefault(); }
-
-    function handleDragStart(e) {
-        let cost = (currentStep === "tens") ? divisor * 10 : divisor;
-        if (currentRem < cost && currentStep === "tens") switchToOnes();
-        if (currentRem < cost) e.preventDefault();
-    }
-
-    function switchToOnes() {
-        currentStep = "ones";
-        let msg = document.getElementById('step-msg');
-        msg.innerText = "第二步：分出「個位組」";
-        msg.style.background = "#2196f3";
-    }
-
-    function handleDrop(e) {
-        e.preventDefault();
-        let valToSubtract = (currentStep === "tens") ? divisor * 10 : divisor;
-        
-        if (currentRem >= valToSubtract) {
-            currentRem -= valToSubtract;
-            subHistory.push(valToSubtract);
-            if(currentStep === "tens") tensCount++; else onesCount++;
-            
-            const container = document.getElementById('groups-container');
-            const pack = document.createElement('div');
-            pack.className = `visual-pack ${currentStep==='tens'?'pack-tens':'pack-ones'}`;
-            
-            let label = currentStep === 'tens' ? `<div class="multiplier-badge">10組 (x10)</div>` : `<div style="font-size:0.7rem; color:#888; margin-bottom:2px;">1組</div>`;
-            
-            let miniBubbles = '<div class="mini-bubble-grid">';
-            for(let i=0; i<divisor; i++) miniBubbles += '<div class="mini-bubble"></div>';
-            miniBubbles += '</div>';
-            
-            pack.innerHTML = `${label} ${miniBubbles} <div style="margin-top:5px; font-weight:bold; font-size:0.9rem;">${divisor} 粒</div>`;
-            container.appendChild(pack);
-
-            if (currentStep === "tens" && currentRem < divisor * 10) switchToOnes();
-            if (currentRem < divisor) {
-                document.getElementById('finish-msg').classList.remove('hidden');
-                document.getElementById('step-msg').innerText = "全部搞定！";
-                document.getElementById('step-msg').style.background = "#4caf50";
-            }
-
-            updateFormula();
-            renderPool();
-            updateLongDiv();
-        }
-    }
-
     function updateLongDiv() {
         const len = dividend.toString().length;
-        if(tensCount > 0) {
-            let qTens = document.getElementById(`q-${len-2}`);
-            qTens.innerText = tensCount; qTens.className = "q-tens";
-            document.getElementById('row-tens-sub').classList.remove('hidden');
-            document.getElementById('row-tens-rem').classList.remove('hidden');
-            fillRow(`tens-sub`, (tensCount * divisor * 10).toString(), len);
-            fillRow(`tens-rem`, (dividend - tensCount * divisor * 10).toString(), len);
-        }
-        if(onesCount > 0 || (currentRem < divisor && tensCount > 0)) {
-            let qOnes = document.getElementById(`q-${len-1}`);
-            qOnes.innerText = onesCount; qOnes.className = "q-ones";
-            document.getElementById('row-ones-sub').classList.remove('hidden');
-            document.getElementById('row-final-rem').classList.remove('hidden');
-            fillRow(`ones-sub`, (onesCount * divisor).toString(), len);
-            fillRow(`final-rem`, currentRem.toString(), len);
+        let runningVal = dividend;
+        let tempScale = Math.pow(10, len-1);
+
+        while(tempScale >= 1) {
+            let count = counts[tempScale] || 0;
+            if (count > 0 || (runningVal < dividend)) {
+                let pos = len - 1 - Math.round(Math.log10(tempScale));
+                let qCell = document.getElementById(`q-${pos}`);
+                if(qCell) { qCell.innerText = count; qCell.className = "q-highlight"; }
+
+                let subVal = count * divisor * tempScale;
+                document.getElementById(`row-sub-${tempScale}`).classList.remove('hidden');
+                fillRow(`sub-${tempScale}`, subVal.toString(), len);
+
+                runningVal -= subVal;
+                document.getElementById(`row-rem-${tempScale}`).classList.remove('hidden');
+                fillRow(`rem-${tempScale}`, runningVal.toString(), len);
+            }
+            tempScale /= 10;
         }
     }
 
